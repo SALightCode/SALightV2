@@ -1,37 +1,48 @@
 ---
-title: Showvisualisierung in Unreal Engine
+title: SALight Visualizer – Von der Lichtplanung zur virtuellen Bühne
 category: Know-how
-subtitle: Von der MVR-Datei zur interaktiv beleuchteten virtuellen Bühne.
+subtitle: >-
+  Was wäre, wenn sich eine komplette Lichtshow bereits vor dem eigentlichen
+  Aufbau erleben und programmieren ließe? Mit dem SALight Visualizer entsteht
+  auf Basis der Unreal Engine 5 eine eigene Umgebung zur realistischen
+  Darstellung von Veranstaltungstechnik.
 status: Workflow / Experimente
 accent: blue
 order: 20
 published: true
-cover: ''
 tags:
-- Unreal Engine 5
-- MVR
-- MagicQ
+  - Unreal Engine 5
+  - MVR
 facts:
-- label: Projektart
-  value: Know-how
-- label: Schwerpunkt
-  value: Visualisierung
-- label: Stand
-  value: Workflow / Experimente
+  - label: Projektart
+    value: Know-how
+  - label: Schwerpunkt
+    value: Visualisierung
+  - label: Stand
+    value: Workflow / Experimente
 ---
-
 ## Worum es geht
 
 Eine Veranstaltungsbühne lässt sich virtuell vorbereiten und betrachten. Besonders spannend wird es, wenn die Scheinwerfer nicht nur als statische Objekte auftauchen, sondern auf externe Steuerdaten reagieren.
 
-## Mein bisheriger Weg
+## Vom Patch zur 3D-Bühne
 
-Nach dem MVR-Import entsteht die Umgebung mit Boden, Himmel und Bühnenobjekten. Für die Ansteuerung der Fixtures wird eine Verbindung zur Lichtsoftware aufgebaut.
+Als erstes Testprojekt dient eine virtuelle Festivalbühne. Über eine MVR-Datei wurden 61 Geräte einschließlich ihrer DMX-Adressen und Positionen importiert. Traversen, Bühnenkonstruktion, Banner und PA-System ergänzen den dreidimensionalen Aufbau.
 
-In diesem Artikel lässt sich später Schritt für Schritt dokumentieren, welche Einstellungen funktioniert haben, wo Schwierigkeiten auftraten und wie sie gelöst wurden.
+![](/images/projekte/01-lichttraversen.webp)
 
-## Wichtige Themen
+## Lichtsteuerung in Echtzeit
 
-- MVR-Import und Szenenaufbau
-- Netzwerkverbindung zur Lichtsteuerung
-- Pan, Tilt und Pixel-Mapping
+Die Anbindung an ChamSys MagicQ über Art-Net funktioniert bereits. Dadurch lassen sich virtuelle Scheinwerfer live ansteuern und erste Lichtshows unabhängig vom realen Bühnenaufbau testen.
+
+![](/images/projekte/02-dmx-test.webp)
+
+## Ausblick
+
+Mit Himmel, Sonnenlicht und Wiese nimmt auch die Outdoor-Umgebung zunehmend Gestalt an. Perspektivisch sollen eine eigene Scheinwerferbibliothek, eine Tag-Nacht-Umschaltung, LED-Wände und virtuelle Lasereffekte integriert werden.
+
+![](/images/projekte/03-outdoor-buehne.webp)
+
+## Ziel:
+
+Ziel ist es, Lichtkonzepte bereits in der Planungsphase erlebbar zu machen.
