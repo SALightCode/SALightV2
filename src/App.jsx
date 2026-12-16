@@ -85,6 +85,7 @@ export default function App() {
       />
 
       {/* Weiterleitungen alter oder englischer URLs */}
+      <Route path="/projekte" element={<Projekte />} />
 
       <Route
         path="/services"
