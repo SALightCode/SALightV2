@@ -6,6 +6,7 @@ status: In Arbeit
 accent: green
 order: 1
 published: true
+cover: /images/projekte/kompakte-automatische-shotglas-fullstation.png
 ---
 ## 1. Die Idee
 
