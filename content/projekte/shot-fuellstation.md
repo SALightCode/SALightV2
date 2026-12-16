@@ -6,20 +6,19 @@ status: Konzept / Prototyp
 accent: green
 order: 10
 published: true
-cover: ''
+cover: /images/projekte/kompakte-automatische-shotglas-fullstation.png
 tags:
-- Arduino
-- Pumpentechnik
-- Sensorik
+  - Arduino
+  - Pumpentechnik
+  - Sensorik
 facts:
-- label: Projektart
-  value: Eigenbau
-- label: Schwerpunkt
-  value: Elektronik & Mechanik
-- label: Stand
-  value: Konzept / Prototyp
+  - label: Projektart
+    value: Eigenbau
+  - label: Schwerpunkt
+    value: Elektronik & Mechanik
+  - label: Stand
+    value: Konzept / Prototyp
 ---
-
 ## Die Idee
 
 Eine kompakte Station, die ein abgestelltes Schnapsglas erkennt und auf Knopfdruck eine ausgewählte Sorte dosiert. Zwei oder vier Zentiliter sollen auswählbar sein.
