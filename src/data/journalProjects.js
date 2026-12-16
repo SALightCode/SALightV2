@@ -40,6 +40,8 @@ export const journalProjects = [
       },
     ],
   },
+
+  //Zweites Projekt unreal-visualizer
   {
     id: "unreal-visualizer",
     title: "Showvisualisierung in Unreal Engine",
@@ -74,13 +76,16 @@ export const journalProjects = [
       },
     ],
   },
+
+  // Drittes Projekt LED PIXEL
+  
   {
-    id: "led-pixel-projekte",
-    title: "LED- und Pixelsteuerung",
-    category: "Bastelprojekt & Know-how",
-    subtitle: "Eigene LED-Effekte entwickeln und in eine Showsteuerung integrieren.",
+    id: "led-pixel-tube",
+    title: "LED-Pixel-Tube",
+    category: "Bastelprojekt",
+    subtitle: "Aus alt mach neu",
     status: "Experimente",
-    tags: ["ESP32", "WLED", "Art-Net"],
+    tags: ["Basteln", "WS2815", "Art-Net"],
     cover: null,
     accent: "violet",
     facts: [
@@ -90,15 +95,15 @@ export const journalProjects = [
     ],
     sections: [
       {
-        heading: "Warum Pixelsteuerung?",
+        heading: "Warum Umbauen",
         paragraphs: [
-          "Einzelne LEDs gezielt anzusteuern eröffnet viele Möglichkeiten: Lichtbilder, Lauflichter und eigene Effekte, die über eine zentrale Licht- oder Mediensteuerung eingebunden werden können.",
+          "Nach einem Defekt der JB-System RGB Pipes habe ich mich dazu entschlossen diese nicht wegzuschmeißen. Schließlich steckt noch viel Potential in ihnen. Die alte Platine war leider defekt. Hier war der Hauptchip betroffen. Dieser konnte auch nicht neu geflasht werden. Beim Botten ist dieser immer wieder abgestürzt. Somit stand fest hier muss was gemacht werden. ",
         ],
       },
       {
         heading: "Technische Bausteine",
         paragraphs: [
-          "Mögliche Komponenten sind ein ESP32, adressierbare LED-Streifen und Protokolle wie Art-Net. Entscheidend sind eine stabile Stromversorgung, die richtige Datenleitung und ein sauberes Mapping der Pixel.",
+          "Um der Tube neues Leben einzuchauen wurden WS2815 LED Stripes verbaut. Diese wurden an das beriets vorhandene 12V Netzteil angeschlosse. Die Data Leitung wurde mit auf den XLR Stecker geführt. Somit kann ich mit meinem Pixel Controller die LEDs ansteern.",
         ],
         bullets: ["Adressierbare LEDs und Controller", "Spannungsversorgung und Datenführung", "Anbindung an Showsoftware"],
       },
