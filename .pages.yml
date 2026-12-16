@@ -1,0 +1,75 @@
+# SALight Projektjournal – Browser-Editor unter https://app.pagescms.org
+# Bilder liegen unter public/images/projekte und werden unter /images/projekte ausgeliefert.
+media:
+  input: public/images/projekte
+  output: /images/projekte
+  rename: safe
+  extensions: [jpg, jpeg, png, webp, gif]
+
+content:
+  - name: projekte
+    label: Projekte & Know-how
+    type: collection
+    path: content/projekte
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, status, published, order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Projekttitel
+        type: string
+        required: true
+      - name: category
+        label: Grobe Kategorie
+        type: string
+        default: Bastelprojekt
+      - name: subtitle
+        label: Kurze Beschreibung für das Rondell
+        type: text
+      - name: status
+        label: Projektstatus
+        type: string
+        default: In Arbeit
+      - name: accent
+        label: Akzentfarbe der Projektkarte
+        type: select
+        default: green
+        options:
+          values:
+            - { name: green, label: Grün }
+            - { name: blue, label: Blau }
+            - { name: violet, label: Violett }
+      - name: order
+        label: Position im Rondell (kleinere Zahl zuerst)
+        type: number
+        default: 100
+      - name: published
+        label: Auf der Website anzeigen
+        type: boolean
+        default: false
+      - name: cover
+        label: Titelbild des Projekts
+        type: image
+      - name: tags
+        label: Schlagwörter
+        type: string
+        list: true
+      - name: facts
+        label: Projektinformationen (Seitenleiste)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Bezeichnung
+            type: string
+          - name: value
+            label: Wert
+            type: string
+      - name: body
+        label: Artikelinhalt (Texte, Zwischenüberschriften, Bilder)
+        type: rich-text
+        required: true
