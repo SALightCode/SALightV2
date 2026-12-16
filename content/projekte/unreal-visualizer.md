@@ -1,15 +1,12 @@
 ---
 title: SALight Visualizer – Von der Lichtplanung zur virtuellen Bühne
 category: Know-how
-subtitle: >-
-  Was wäre, wenn sich eine komplette Lichtshow bereits vor dem eigentlichen
-  Aufbau erleben und programmieren ließe? Mit dem SALight Visualizer entsteht
-  auf Basis der Unreal Engine 5 eine eigene Umgebung zur realistischen
-  Darstellung von Veranstaltungstechnik.
+subtitle: SALight Visualizer entsteht auf Basis der Unreal Engine 5.
 status: Workflow / Experimente
 accent: blue
 order: 20
 published: true
+cover: /images/projekte/stage.png
 tags:
   - Unreal Engine 5
   - MVR
