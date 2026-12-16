@@ -1,8 +1,26 @@
 import { useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen } from "lucide-react";
 import PageShell from "../components/PageShell.jsx";
 import { journalProjects } from "../data/journalProjects.js";
 import "../styles/projekte.css";
+
+// Bilder werden aus Pages CMS als Markdown zwischen Textabsätzen eingefügt.
+// Markdown wird als React-Komponenten gerendert (kein unsicheres HTML nötig).
+const markdownComponents = {
+  img: ({ node, ...props }) => (
+    <img {...props} loading="lazy" decoding="async" alt={props.alt || "Projektaufnahme"} />
+  ),
+  a: ({ node, href, ...props }) => (
+    <a
+      href={href}
+      {...props}
+      target={href?.startsWith("http") ? "_blank" : undefined}
+      rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+    />
+  ),
+};
 
 function relativePosition(index, selected, total) {
   const offset = (index - selected + total) % total;
@@ -36,6 +54,17 @@ export default function Projekte() {
       rotate(delta > 0 ? -1 : 1);
     }
   };
+
+  if (total === 0) {
+    return (
+      <PageShell>
+        <section className="journal-page journal-empty journal-container">
+          <h1>Projekte & Know-how</h1>
+          <p>Aktuell sind noch keine Projekte veröffentlicht.</p>
+        </section>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -141,18 +170,11 @@ export default function Projekte() {
 
             <div className="journal-article-layout">
               <div className="journal-article-body">
-                {current.sections.map((section, index) => (
-                  <section key={`${current.id}-${index}`} className="journal-article-chapter">
-                    <h3>{section.heading}</h3>
-                    {section.paragraphs?.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
-                    {section.bullets && (
-                      <ul>
-                        {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                      </ul>
-                    )}
-                    {section.image && <img src={section.image} alt={section.imageAlt || "Projektaufnahme"} loading="lazy" />}
-                  </section>
-                ))}
+                <div className="journal-article-chapter journal-markdown">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                    {current.body}
+                  </ReactMarkdown>
+                </div>
               </div>
 
               <aside className="journal-facts" aria-label="Projektinformationen">
