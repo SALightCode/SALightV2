@@ -5,7 +5,8 @@ subtitle: öffnet Flaschen Automatisch
 status: Abgeschlossen
 accent: violet
 order: 1
-published: false
+published: true
+cover: /images/projekte/whatsapp-image-2026-12-17-at-14-18-28-3.jpeg
 tags:
   - Arduino
   - ESP32
