@@ -60,6 +60,6 @@ Aber Achtung! Nur für geübte Bediener.
 
 ## 5. Updates
 
-Damit die Kronkorken gesammelt werden können wurde noch ein Zyklop hinzugefügt.  
+Damit die Kronkorken gesammelt werden können wurde noch ein Zyklonabscheider hinzugefügt. Dieser wurde zwischen das Saugerrohr und dem Beschleunigungs-Tunnel gesetzt.  
 
 ![](/images/projekte/whatsapp-image-2026-12-17-at-14-24-25-1.jpeg)
