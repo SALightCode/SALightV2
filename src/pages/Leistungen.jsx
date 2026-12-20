@@ -137,10 +137,6 @@ export default function Leistungen() {
           </p>
 
           <div className="hero-actions">
-            <Link className="btn btn-primary btn-large" to="/eventanfragen">
-              Event anfragen
-              <ArrowRight size={20} />
-            </Link>
 
             <Link className="btn btn-secondary btn-large" to="/equipment">
               Equipment ansehen
@@ -217,11 +213,6 @@ export default function Leistungen() {
                   {service.text.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-
-                  <Link className="service-inline-link" to="/eventanfragen">
-                    Leistung anfragen
-                    <ArrowRight size={17} />
-                  </Link>
                 </div>
               </motion.article>
             );
@@ -293,39 +284,6 @@ export default function Leistungen() {
               werden. Soweit technisch und zeitlich möglich, reagiert SALight
               flexibel auf Ihre Wünsche.
             </p>
-          </div>
-        </motion.div>
-      </section>
-
-      <section className="section-shell section-spacing">
-        <motion.div
-          className="contact-card glass"
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="eyebrow">Ihr nächstes Event</p>
-
-          <h2>
-            Lassen Sie uns gemeinsam Ihre Veranstaltung ins perfekte Licht
-            setzen.
-          </h2>
-
-          <p>
-            Beschreiben Sie kurz Ihr Event und Ihre Wünsche. SALight entwickelt
-            daraus eine individuelle technische und gestalterische Lösung.
-          </p>
-
-          <div className="hero-actions services-cta-actions">
-            <Link className="btn btn-primary btn-large" to="/eventanfragen">
-              Jetzt Event anfragen
-              <ArrowRight size={20} />
-            </Link>
-
-            <Link className="btn btn-secondary btn-large" to="/equipment">
-              Verfügbares Equipment
-            </Link>
           </div>
         </motion.div>
       </section>
