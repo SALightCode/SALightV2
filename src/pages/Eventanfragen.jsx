@@ -1,4 +1,5 @@
-
+import { Link } from "react-router-dom";
+import PageShell from "../components/PageShell.jsx";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Send } from "lucide-react";
 
@@ -107,7 +108,8 @@ async function handleSubmit(event) {
 
 
   return (
-    <main className="event-request-page">
+    <PageShell>
+      <div className="event-request-page">
       <section className="section-shell page-hero">
         <p className="eyebrow">DEIN EVENT. UNSERE TECHNIK.</p>
         <h1>
@@ -351,9 +353,12 @@ async function handleSubmit(event) {
                       }
                     />
                     <span>
-                      Ich habe die Datenschutzhinweise zur Kenntnis
-                      genommen und stimme der Verarbeitung meiner
-                      Angaben zur Bearbeitung der Anfrage zu.
+                      Ich habe die{" "}
+                       <Link to="/datenschutz" target="_blank" rel="noopener noreferrer">
+                         Datenschutzhinweise
+                       </Link>{" "}
+                       zur Kenntnis genommen. Meine Angaben werden zur
+                       Bearbeitung der Anfrage verarbeitet.
                     </span>
                   </label>
 
@@ -370,7 +375,7 @@ async function handleSubmit(event) {
                       type="submit"
                       className="btn btn-primary"
                     >
-                      Anfrage vorbereiten <Send size={18} />
+                      Anfrage senden <Send size={18} />
                     </button>
                   </div>
                 </div>
@@ -379,6 +384,7 @@ async function handleSubmit(event) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
+    </PageShell>
   );
 }
