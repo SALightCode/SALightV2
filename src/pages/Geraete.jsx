@@ -291,37 +291,6 @@ export default function Geraete() {
           </p>
         </motion.div>
       </section>
-
-      <section className="section-shell section-spacing">
-        <motion.div
-          className="contact-card glass"
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="eyebrow">Persönliche Beratung</p>
-
-          <h2>
-            Sie sind unsicher, welche Technik zu Ihrem Event passt?
-          </h2>
-
-          <p>
-            SALight stellt die Technik passend zu Location, Gästezahl,
-            Veranstaltungsart und gewünschter Atmosphäre zusammen.
-          </p>
-
-          <div className="hero-actions services-cta-actions">
-            <Link
-              className="btn btn-primary btn-large"
-              to="/eventanfragen"
-            >
-              Event anfragen
-              <ArrowRight size={20} />
-            </Link>
-          </div>
-        </motion.div>
-      </section>
     </PageShell>
   );
 }
