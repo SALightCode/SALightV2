@@ -7,7 +7,6 @@ import {
 import { Link } from "react-router-dom";
 
 import PageShell from "../components/PageShell.jsx";
-import ContactBlock from "../components/ContactBlock.jsx";
 import { benefits } from "../data/siteData.js";
 
 const coreServices = [
@@ -61,10 +60,6 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.24 }}
           >
-            <Link className="btn btn-primary btn-large" to="/eventanfragen">
-              Event anfragen
-              <ArrowRight size={20} />
-            </Link>
 
             <Link className="btn btn-secondary btn-large" to="/ueber-salight">
               Über SALight
@@ -152,8 +147,6 @@ export default function Home() {
           })}
         </div>
       </section>
-
-      <ContactBlock />
     </PageShell>
   );
 }
