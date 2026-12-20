@@ -179,41 +179,6 @@ export default function Referenzen() {
           </div>
         </motion.div>
       </section>
-
-      <section className="section-shell section-spacing">
-        <motion.div
-          className="contact-card glass"
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <Sparkles size={28} />
-
-          <p className="eyebrow">Ihr nächstes Projekt</p>
-
-          <h2>
-            Sie planen eine Veranstaltung und suchen eine individuelle
-            Lichtlösung?
-          </h2>
-
-          <p>
-            Beschreiben Sie kurz Ihr Event, Ihre Location und Ihre Wünsche.
-            SALight entwickelt daraus ein passendes technisches und
-            gestalterisches Konzept.
-          </p>
-
-          <div className="hero-actions references-cta-actions">
-            <Link
-              className="btn btn-primary btn-large"
-              to="/eventanfragen"
-            >
-              Event anfragen
-              <ArrowRight size={20} />
-            </Link>
-          </div>
-        </motion.div>
-      </section>
     </PageShell>
   );
 }
