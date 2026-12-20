@@ -12,7 +12,6 @@ import Impressum from "./pages/Impressum.jsx";
 import Datenschutz from "./pages/Datenschutz.jsx";
 import UeberSALight from "./pages/UeberSALight.jsx";
 import Referenzen from "./pages/Referenzen.jsx";
-import Eventanfragen from "./pages/Eventanfragen.jsx";
 import Projekte from "./pages/Projekte.jsx";
 
 // 404-Seite
@@ -72,7 +71,7 @@ export default function App() {
 
       <Route
         path="/eventanfragen"
-        element={<Eventanfragen />}
+        element={<Navigate to="/" replace />}
       />
 
       <Route
