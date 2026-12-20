@@ -52,14 +52,6 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Eventanfrage Button */}
-        <Link
-          className="header-cta"
-          to="/eventanfragen"
-        >
-          Event anfragen
-        </Link>
-
         {/* Mobile Menü Button */}
         <button
           type="button"
@@ -131,14 +123,6 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-
-        <Link
-          className="btn btn-primary drawer-cta"
-          to="/eventanfragen"
-          onClick={closeMenu}
-        >
-          Event anfragen
-        </Link>
       </aside>
     </>
   );

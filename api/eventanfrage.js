@@ -16,7 +16,15 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+// Voruebergehend deaktiviert waehrend des Hosting-Umzugs zu ALL-INKL.
+// Die bisherige Implementierung bleibt fuer die Reaktivierung erhalten.
 export default async function handler(req, res) {
+  return res.status(503).json({
+    success: false,
+    message: "Eventanfragen sind voruebergehend nicht verfuegbar."
+  });
+
+  // Historische Vercel-/Resend-Implementierung, derzeit nicht erreichbar:
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "POST") {
