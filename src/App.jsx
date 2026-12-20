@@ -9,6 +9,7 @@ import Leistungen from "./pages/Leistungen.jsx";
 import Geraete from "./pages/Geraete.jsx";
 import Partner from "./pages/Partner.jsx";
 import Impressum from "./pages/Impressum.jsx";
+import Datenschutz from "./pages/Datenschutz.jsx";
 import UeberSALight from "./pages/UeberSALight.jsx";
 import Referenzen from "./pages/Referenzen.jsx";
 import Eventanfragen from "./pages/Eventanfragen.jsx";
@@ -82,6 +83,11 @@ export default function App() {
       <Route
         path="/impressum"
         element={<Impressum />}
+      />
+
+      <Route
+        path="/datenschutz"
+        element={<Datenschutz />}
       />
 
       {/* Weiterleitungen alter oder englischer URLs */}
