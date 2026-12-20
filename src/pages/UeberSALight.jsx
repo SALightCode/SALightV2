@@ -252,37 +252,6 @@ export default function UeberSALight() {
           ))}
         </div>
       </section>
-
-      <section className="section-shell section-spacing about-cta-section">
-        <motion.div
-          className="contact-card glass"
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="eyebrow">Ihr Event</p>
-
-          <h2>
-            Lassen Sie uns Ihre Veranstaltung ins perfekte Licht setzen.
-          </h2>
-
-          <p>
-            Gemeinsam entwickeln wir eine Lichtlösung, die zu Ihrer Location,
-            Ihrem Ablauf und Ihren Vorstellungen passt.
-          </p>
-
-          <div className="hero-actions about-cta-actions">
-            <Link className="btn btn-primary btn-large" to="/eventanfragen">
-              Event anfragen
-            </Link>
-
-            <Link className="btn btn-secondary btn-large" to="/leistungen">
-              Leistungen ansehen
-            </Link>
-          </div>
-        </motion.div>
-      </section>
     </PageShell>
   );
 }
