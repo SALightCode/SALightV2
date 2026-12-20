@@ -3873,3 +3873,17 @@ main {
   outline: 2px solid var(--green);
   outline-offset: 3px;
 }
+
+/* =========================================================
+   SALIGHT – RECHTLICHE SEITEN / BARRIEREARME LINKS
+   ========================================================= */
+.legal-content a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.legal-content a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
