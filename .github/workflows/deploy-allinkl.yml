@@ -1,8 +1,11 @@
 name: SALight - ALL-INKL (FTPS)
 
-# First run is manual so the ALL-INKL webspace can be verified before
-# enabling deployments on every push / Pages CMS change.
+# Automatically publish changes to main, including Pages CMS updates.
+# Manual deployments remain available through GitHub Actions.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
