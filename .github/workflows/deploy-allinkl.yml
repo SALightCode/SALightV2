@@ -1,0 +1,79 @@
+name: SALight - ALL-INKL (FTPS)
+
+# First run is manual so the ALL-INKL webspace can be verified before
+# enabling deployments on every push / Pages CMS change.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salight-allinkl-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and upload to ALL-INKL
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Build SALight website
+        run: npm run build
+
+      - name: Verify build files
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -f dist/.htaccess
+          test -d dist/assets
+          echo "Vite build is complete. Public assets and Apache routing are present."
+
+      - name: Install FTPS client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lftp
+
+      - name: Upload website via encrypted FTPS
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for variable in FTP_HOST FTP_USERNAME FTP_PASSWORD; do
+            if [[ -z "${!variable:-}" ]]; then
+              echo "::error::Missing GitHub Actions secret: $variable"
+              exit 1
+            fi
+          done
+
+          # Do not place the password in the command line or GitHub logs.
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+
+          # The dedicated FTP account's root is /salight.de/.
+          # No remote files are deleted during the first test deployment.
+          lftp --env-password -u "$FTP_USERNAME" -p 21 "ftp://$FTP_HOST" <<'LFTP_COMMANDS'
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ftp:ssl-auth TLS
+          set ftp:passive-mode yes
+          set ssl:verify-certificate yes
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          mirror --reverse --verbose --no-perms --parallel=2 ./dist/ /
+          bye
+          LFTP_COMMANDS
