@@ -27,10 +27,6 @@ export default function Impressum() {
             marwinsawade@gmail.com
           </a>
         </p>
-        <p>
-          Für Veranstaltungsanfragen kannst du auch unser{" "}
-          <Link to="/eventanfragen">Eventanfrageformular</Link> verwenden.
-        </p>
 
         <h2>Urheberrecht</h2>
         <p>
