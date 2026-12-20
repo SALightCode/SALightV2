@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { navItems } from "../data/siteData.js";
 
 export default function Footer() {
@@ -11,6 +12,7 @@ export default function Footer() {
         {navItems.map((item) => (
           <a href={item.href} key={item.href}>{item.label}</a>
         ))}
+        <Link to="/datenschutz">Datenschutz</Link>
       </nav>
     </footer>
   );

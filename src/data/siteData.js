@@ -107,13 +107,13 @@ export const contactCards = [
     icon: Mail,
     title: "Anfrage senden",
     text: "Schreiben Sie SALight für Ihre Veranstaltung.",
-    href: "mailto:info@sa-light.de?subject=Anfrage%20SALight"
+    href: "/eventanfragen"
   },
   {
     icon: CalendarCheck,
     title: "Event planen",
     text: "Gemeinsam entwickeln wir das passende Lichtkonzept.",
-    href: "mailto:info@sa-light.de?subject=Eventplanung%20SALight"
+    href: "/eventanfragen"
   },
   {
     icon: Users,
